@@ -1,0 +1,4 @@
+interface:
+  display_name: "跨境吴老师 亚马逊商品图片自动生成"
+  short_description: "从商品资料生成可执行的亚马逊7图方案并逐图校验补充资料"
+  default_prompt: "Use $kuajing-wulaoshi-amazon-product-image-generator to analyze the uploaded product materials, produce the Amazon seven-image execution plan, and generate only the images whose evidence is complete."
