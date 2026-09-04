@@ -14,56 +14,71 @@
 
 本 Skill 不负责A+页面模块设计、Listing文案撰写或脱离商品证据的效果承诺。
 
-## 二、首次安装
+## 二、从公共仓库安装
 
-### 1. 登录 GitHub 并提交用户名
+本仓库是公共仓库，不需要提交 GitHub 用户名，不需要等待仓库邀请，也不要向任何人发送 GitHub 密码、访问令牌或其他登录信息。
 
-首次安装前，需要先将自己的 GitHub 用户名提交给跨境吴老师。
-
-操作步骤：
-
-登录 GitHub
-→ 点击右上角头像
-→ 选择 `Your profile`
-→ 进入个人主页
-→ 复制浏览器地址栏中的完整网址
-→ 将网址发送给跨境吴老师
-
-注意：
-
-- GitHub 用户名不是邮箱。
-- 请不要发送邮箱密码、GitHub 密码、访问令牌或其他授权信息。
-- 如果仓库为公开仓库，可直接进入第3步。
-
-### 2. 接受私有仓库邀请
-
-跨境吴老师收到 GitHub 用户名后，会发送私有仓库访问邀请。
-
-用户操作：
-
-登录 GitHub
-→ 打开 GitHub 发送的邀请邮件
-→ 点击 `View invitation`
-→ 点击 `Accept invitation`
-
-如果可以看到仓库页面和文件列表，说明已经获得访问权限。
-
-### 3. 在 Codex 中发出安装指令
+### 1. 在 Codex 中发出安装指令
 
 打开 Codex，新建一个对话，输入：
 
 ```text
-请从以下 GitHub 私有仓库安装“跨境吴老师 亚马逊商品图片自动生成 Skill”：
+请从以下 GitHub 公共仓库安装“跨境吴老师 亚马逊商品图片自动生成 Skill”：
 https://github.com/defway888-design/kuajing-wulaoshi-amazon-product-image-generator
 ```
 
-按照 Codex 提示完成 GitHub 授权。不要在对话中发送密码或访问令牌。
+Codex 应根据当前执行环境自动识别 Skill 安装目录，不应要求用户指定或复制其他电脑的本地路径。
 
-### 4. 重启 Codex
+### 2. 重新加载 Skill
 
-安装完成后，关闭并重新打开 Codex，使 Skill 生效。
+安装完成后，根据 Codex 的实际提示刷新当前会话；如果新 Skill 尚未出现，关闭并重新打开 Codex，然后再次检查。
 
-## 三、调用方式
+## 三、必须安装的三个设计指导 Skill
+
+本 Skill 负责总体业务流程，但完整运行依赖以下三个独立设计指导 Skill。它们不会被复制或打包进本仓库；首次运行时，本 Skill 会检查当前环境是否能够发现并调用它们。
+
+| Skill | 来源 | 主要作用 | 缺失或异常时的影响 |
+|---|---|---|---|
+| `amazon-product-photography` | [nexscope-ai/Amazon-Skills](https://github.com/nexscope-ai/Amazon-Skills)，仓库内路径 `amazon-product-photography` | 建立亚马逊7图架构，分配主图、副图、场景图、适用人群图和尺寸图；检查图片合规、卖点证据和拍摄需求。 | 可能无法可靠完成7图结构、主图合规检查、卖点分配和证据资料清单。 |
+| `visual-identity-prompt` | [ur-grue/autopunk-media-skills](https://github.com/ur-grue/autopunk-media-skills)，仓库内路径 `skills/image-prompting/art-direction/visual-identity-prompt` | 建立整套图片共用的字体、颜色、辅助图形、构图、布光、材质和视觉层级规范。 | 可能导致7张图片风格不统一，字体、配色、版式和摄影语言缺少统一母版。 |
+| `image-prompt-director` | [tft873919-glitch/image-prompt-director](https://github.com/tft873919-glitch/image-prompt-director)，Skill 位于仓库根目录 | 分别把第1至第7张图的卖点、场景、主体、镜头、光线、材质和真实感要求转化为可执行的专业生图指令。 | 可能无法形成逐图可执行的高质量生图提示，影响构图精度、画面层次和生成稳定性。 |
+
+### 自动安装规则
+
+1. 本 Skill 启动后先检查三个依赖 Skill 的可用状态。
+2. 如果存在缺失项，只列出实际缺少的 Skill，并在安装前询问用户是否同意自动安装。
+3. 用户同意后，使用当前环境支持的原生安装方式和默认 Skill 目录安装，不构造固定本机路径。
+4. 安装后必须重新检查 Skill 入口、元数据名称和可调用状态，不能只根据文件下载成功判断安装完成。
+5. 如果当前环境需要刷新会话或重启 Codex，保留业务进度，重新加载后继续检查。
+
+也可以在运行本 Skill 前，在 Codex 中输入：
+
+```text
+请检查并安装以下三个设计指导 Skill：
+1. amazon-product-photography
+   https://github.com/nexscope-ai/Amazon-Skills
+   仓库内路径：amazon-product-photography
+2. visual-identity-prompt
+   https://github.com/ur-grue/autopunk-media-skills
+   仓库内路径：skills/image-prompting/art-direction/visual-identity-prompt
+3. image-prompt-director
+   https://github.com/tft873919-glitch/image-prompt-director
+   Skill 位于仓库根目录
+安装前先列出缺失项并征求我的同意，安装后验证是否能够正常调用。
+```
+
+### 依赖异常说明
+
+如果三个设计指导 Skill 中任意一个未安装、无法识别、无法调用、安装不完整、版本结构不兼容或运行报错，都会影响本 Skill 的完整执行。此时可能出现以下结果：
+
+- 7图结构、亚马逊合规或证据需求无法完成专业检查。
+- 统一视觉规范无法建立或无法保持一致。
+- 单张图片的专业生成指令不完整，导致出图质量和稳定性下降。
+- 完整流程暂停，已上传的商品资料和当前业务进度应当保留，等待依赖恢复后继续。
+
+依赖异常时，应优先查看实际错误信息，检查仓库访问、安装结果、Skill 元数据、会话刷新和当前环境支持情况。不得伪造依赖已经安装，也不得用普通提示词冒充真实 Skill 调用。
+
+## 四、调用方式
 
 可直接输入：
 
@@ -85,16 +100,16 @@ $kuajing-wulaoshi-amazon-product-image-generator
 我已经补充完资料，请逐图检查并生成符合条件的亚马逊商品图片。
 ```
 
-## 四、首次运行需要提供的资料
+## 五、首次运行需要提供的资料
 
 1. 商品详细的文字内容信息。
 2. 至少一张清晰的商品主图或产品参考图。
 
 商品类目、核心关键词、关键词合同、统计合同和后台字段核验不是初始必填项。
 
-## 五、执行过程
+## 六、执行过程
 
-1. 检查三个设计指导 Skill 是否可用：`amazon-product-photography`、`visual-identity-prompt`、`image-prompt-director`。
+1. 检查三个设计指导 Skill 是否可发现且可调用。
 2. 如有缺失，列出缺失项并征求用户同意后，使用当前环境原生安装方式安装。
 3. 读取商品资料并在对话中输出统一视觉规范和完整7图方案表。
 4. 同步生成内容一致的可下载 Markdown 方案文件。
@@ -102,13 +117,13 @@ $kuajing-wulaoshi-amazon-product-image-generator
 6. 用户明确不再补充后，逐图检查生成条件，只生成资料完整的图片。
 7. 对生成结果进行商品一致性、文案、尺寸、FABE、真实性和亚马逊合规质检。
 
-## 六、关键文件
+## 七、关键文件
 
 - `SKILL.md`：Skill 触发条件、品牌提示、调用纪律和完成标准。
 - `agents/openai.yaml`：Codex 中显示名称、简短描述和默认调用提示。
 - `references/master-workflow.md`：完整业务流程、7图规则、补充资料循环和输出格式。
 
-## 七、重要说明
+## 八、重要说明
 
 - 第一阶段只输出方案，不直接生成图片。
 - 第一张必须是符合亚马逊要求的白底主图。
@@ -117,3 +132,18 @@ $kuajing-wulaoshi-amazon-product-image-generator
 - 不得杜撰尺寸、材质、容量、结构、认证、测试或功能效果。
 - Skill 安装和文件输出位置由每位使用者当前环境决定，不使用固定用户名或本机绝对路径。
 - 图片生成能力与使用额度取决于执行者当前环境；不得把 API 密钥作为初始商品资料要求，也不得在对话中发送密钥。
+
+## 九、版本更新说明
+
+### v1.0.1 — 2026-09-04
+
+- 将安装方式修改为 GitHub 公共仓库直接安装，删除提交 GitHub 用户名和接受私有仓库邀请的流程。
+- 明确列出三个必须安装的设计指导 Skill、各自来源、仓库内位置和职责边界。
+- 增加依赖 Skill 缺失、无法识别、无法调用或版本异常时对本 Skill 的具体影响。
+- 增加依赖 Skill 的自动检查、征求授权、安装、验证和恢复流程说明。
+- 保留原有亚马逊7图规划、补充资料、FABE证据约束、逐图生成和质检规则。
+
+### v1.0.0 — 2026-09-04
+
+- 首次发布“跨境吴老师 亚马逊商品图片自动生成 Skill”。
+- 封装亚马逊商品7图设计、资料补充、图片生成与质检完整流程。
