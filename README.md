@@ -32,9 +32,9 @@
 2. 如果存在缺失项，只列出实际缺少的 Skill，并在安装前询问用户是否同意自动安装。
 3. 用户同意后，使用当前环境支持的原生安装方式和默认 Skill 目录安装，不构造固定本机路径。
 4. 安装后必须重新检查 Skill 入口、元数据名称和可调用状态，不能只根据文件下载成功判断安装完成。
-5. 如果当前环境需要刷新会话或重启 Codex，保留业务进度，重新加载后继续检查。
+5. 如果当前环境需要刷新会话或重启 AI Agent 客户端，保留业务进度，重新加载后继续检查。
 
-也可以在运行本 Skill 前，在 Codex 中输入：
+也可以在运行本 Skill 前，向当前 AI Agent 发送：
 
 ```text
 请检查并安装以下三个设计指导 Skill：
@@ -67,7 +67,7 @@
 
 实际生图阶段依赖：
 
-- 当前 Codex、ChatGPT 或其他执行环境能够调用 GPT Image 系列模型，或提供兼容的 OpenAI 图片生成工具。
+- 当前 AI Agent 执行环境能够调用 GPT Image 系列模型，或提供兼容的 OpenAI 图片生成工具。
 - 图片生成工具能够读取用户当前会话上传的商品参考图，并把参考图传递给模型。
 - 当前账号、套餐、工作区策略和用量额度允许执行图片生成。
 - 当前环境能够接收、保存或返回生成后的图片文件。
@@ -96,17 +96,19 @@
 
 本仓库为**公开仓库**，无需提交 GitHub 用户名或接受私有仓库邀请；不要在对话中提供密码或访问令牌。
 
-点击下方代码块的复制按钮，将整段指令发送给 Codex：
+点击下方代码块的复制按钮，将整段指令发送给你使用的 AI Agent：
 
 ```text
 请从 https://github.com/defway888-design/kuajing-wulaoshi-amazon-product-image-generator 安装跨境吴老师 亚马逊商品图片自动生成 Skill。
 ```
 
+若当前平台不支持原生 Skill 安装，可将仓库完整文件载入该平台的项目规则、知识库或文件上下文；执行时须能读取 `SKILL.md` 及其引用资源，并具备本 Skill 要求的数据接口或工具。
+
 安装后按当前平台提示刷新或重新加载 Skill；只有当前客户端未识别新 Skill 时才重启。
 
 ## 启动方式
 
-可直接输入：
+支持 `$Skill` 调用语法的平台可直接输入：
 
 ```text
 $kuajing-wulaoshi-amazon-product-image-generator
@@ -151,7 +153,7 @@ $kuajing-wulaoshi-amazon-product-image-generator
 ## 仓库文件
 
 - `SKILL.md`：Skill 触发条件、品牌提示、调用纪律和完成标准。
-- `agents/openai.yaml`：Codex 中显示名称、简短描述和默认调用提示。
+- `agents/openai.yaml`：支持 `agents/openai.yaml` 的平台使用的可选名称、简短描述和默认调用提示。
 - `references/master-workflow.md`：完整业务流程、7图规则、补充资料循环和输出格式。
 
 ## 版本更新记录
